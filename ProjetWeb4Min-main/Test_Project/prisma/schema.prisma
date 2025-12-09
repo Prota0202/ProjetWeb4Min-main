@@ -1,0 +1,53 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Teams {
+  id   Int    @id @default(autoincrement())
+  nom  String @unique
+  cups Cup[]  @relation("CupTeam")
+}
+
+model Match {
+  id    Int     @id @default(autoincrement())
+  team1 String
+  team2 String
+  date  String
+  heure String
+  score String  @default("-")
+  type  String
+  tour  String? // Peut être null si besoin
+}
+
+model Cup {
+  id       Int      @id @default(autoincrement())
+  teamNom  String
+  position String
+  year     DateTime
+  team     Teams    @relation("CupTeam", fields: [teamNom], references: [nom])
+}
+
+model User {
+  id        Int    @id @default(autoincrement())
+  login     String @unique
+  passeword String
+}
+
+model ranking {
+  nom        String @unique
+  played     Int
+  win        Int
+  lose       Int
+  draw       Int
+  GoalScored Int
+  GoalAgain  Int
+  points     Int
+}

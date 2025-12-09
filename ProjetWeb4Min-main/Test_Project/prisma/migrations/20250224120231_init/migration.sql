@@ -1,0 +1,5 @@
+-- CreateTable
+CREATE TABLE "Teams" (
+    "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    "nom" TEXT NOT NULL
+);
